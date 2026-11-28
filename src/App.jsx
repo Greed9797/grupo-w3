@@ -4,6 +4,7 @@ import './motion.css'
 import { initMotion } from './motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Numeros from './components/Numeros'
 import QuemSomos from './components/QuemSomos'
 import Solucoes from './components/Solucoes'
 import Sede from './components/Sede'
@@ -20,6 +21,7 @@ function App() {
     <>
       <Navbar />
       <Hero />
+      <Numeros />
       <QuemSomos />
       <Solucoes />
       <Sede />

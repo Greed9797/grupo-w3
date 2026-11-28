@@ -70,46 +70,17 @@ const pillars = [
 
 export default function Proposito() {
   return (
-    <section className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="text-center mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">nosso propósito</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-4">
-            Transformar vidas através do e-commerce.
-          </h2>
-          <p className="text-white text-[15px] md:text-[20px] font-normal">Não apenas aumentar faturamento. Transformar significa:</p>
+    <section className="w3-sec">
+      <div className="w3-wrap w3-prop">
+        <div className="w3-prop__head">
+          <h2 className="w3-h2">Transformar vidas através do e&#8209;commerce.</h2>
+          <p className="w3-lead">Não apenas aumentar faturamento. Transformar significa:</p>
+          <p className="w3-label" style={{ marginTop: 20 }}>nosso propósito</p>
         </div>
-
-        {/* Cards — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {pillars.slice(0, 3).map((pillar, index) => (
-            <PillarCard key={index} pillar={pillar} />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:justify-center gap-4">
-          {pillars.slice(3, 5).map((pillar, index) => (
-            <div key={index} className="lg:w-[calc((100%-2*16px)/3)]">
-              <PillarCard pillar={pillar} />
-            </div>
-          ))}
-        </div>
+        <ul className="w3-pillars">
+          {pillars.map((p) => <li key={p.title}><h3>{p.title}</h3><p>{p.description}</p></li>)}
+        </ul>
       </div>
     </section>
-  )
-}
-
-function PillarCard({ pillar }) {
-  return (
-    <div className="bg-[#0D0D0D] border border-[#262626] rounded-[11px] p-6 h-full odm-pillar">
-      {/* Sem a caixa 48×48 marrom (rgb(36,20,12)) — cor fora da paleta e
-          assinatura do feature-grid genérico. O ícone fica solto e maior. */}
-      <div className="odm-pillar__icon mb-4">
-        {pillar.icon}
-      </div>
-      <h3 className="text-white text-[19px] font-semibold mb-3 leading-tight">{pillar.title}</h3>
-      <p className="text-[#939393] text-[13.4px] leading-[1.3]">{pillar.description}</p>
-    </div>
   )
 }

@@ -49,55 +49,27 @@ const photos = ['/images/sede3.webp', '/images/sede1.webp', '/images/sede2.webp'
 
 export default function Sede() {
   return (
-    <section className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Text */}
-        <div className="text-center max-w-[699px] mx-auto mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">nossa estrutura</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-5 md:mb-6">Nossa sede em Blumenau - SC</h2>
-          <p className="text-[#939393] text-[15px] md:text-[20px] leading-[1.3] odm-hq__lead">
-            Com <strong className="odm-hq__figure">mais de 30 colaboradores</strong>, nossa operação está baseada em Blumenau, um dos polos empresariais mais fortes do Sul do Brasil.
-          </p>
-          <p className="text-[#939393] text-[15px] md:text-[20px] leading-[1.3] mt-4 odm-hq__body">
-            Acreditamos em estrutura física. Acreditamos em time presente. Acreditamos em cultura construída no ambiente. A sede da W3 concentra:
-          </p>
+    <section className="w3-sec w3-dark">
+      <div className="w3-wrap">
+        <div className="w3-sede__top">
+          <div>
+            <h2 className="w3-h2">Nossa sede em Blumenau - SC</h2>
+            <p className="w3-label" style={{ marginTop: 20 }}>nossa estrutura</p>
+          </div>
+          <div style={{ display: 'grid', gap: 20 }}>
+            <p className="w3-lead">Com <strong style={{ color: 'var(--orange)' }}>mais de 30 colaboradores</strong>, nossa operação está baseada em Blumenau, um dos polos empresariais mais fortes do Sul do Brasil.</p>
+            <p className="w3-lead">Acreditamos em estrutura física. Acreditamos em time presente. Acreditamos em cultura construída no ambiente. A sede da W3 concentra:</p>
+            <ul className="w3-depts">{departments.map((d) => <li key={d.label}>{d.label}</li>)}</ul>
+            <p className="w3-quote">Aqui, estratégia não é remota da realidade. Ela nasce da operação diária.</p>
+          </div>
         </div>
-
-        {/* Department pills */}
-        <div className="flex flex-wrap justify-center gap-3 mb-5 md:mb-6">
-          {departments.map((dept, i) => (
-            <div key={i} className="flex items-center gap-2 bg-[#0D0D0D] border border-[#262626] rounded-full px-4 md:px-5 py-2 md:py-3 odm-hq__pill">
-              {dept.icon}
-              <span className="text-white text-[14px] md:text-[15px]">{dept.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Quote */}
-        <p className="text-[#939393] text-[15px] md:text-[20px] text-center mb-10 md:mb-12">
-          Aqui, estratégia não é remota da realidade. Ela nasce da operação diária.
-        </p>
-
-        {/* Carrossel de verdade: o trilho rola com scroll-snap e a nav abaixo é
-            montada por src/motion.js a partir do scroll real. Antes eram 6
-            pontinhos sem handler para 4 fotos — controle morto. */}
         <div className="odm-gal">
           {photos.map((photo, i) => (
-            <div key={i} className="rounded-[9.7px] overflow-hidden h-[180px] md:h-[388px] odm-gal__slide">
-              <img
-                src={photo}
-                alt={`Sede W3 ${i + 1}`}
-                width="306"
-                height="388"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
+            <div key={i} className="odm-gal__slide">
+              <img src={photo} alt={`Sede W3 ${i + 1}`} width="306" height="388" loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
-
-        {/* Setas + pontos: preenchidos por src/motion.js */}
         <div className="odm-gal__nav" />
       </div>
     </section>

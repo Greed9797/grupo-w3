@@ -94,29 +94,16 @@ const diferenciais = [
 
 export default function Diferenciais() {
   return (
-    <section id="diferenciais" className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="text-center mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">Diferencial Competitivo</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-4 max-w-[648px] mx-auto leading-tight">
-            Não somos dependentes de uma única solução. Somos um sistema integrado.
-          </h2>
-          <p className="text-white text-[15px] md:text-[20px] font-normal">O que nos posiciona de forma distinta:</p>
+    <section id="diferenciais" className="w3-sec w3-dark">
+      <div className="w3-wrap w3-dif">
+        <div className="w3-dif__head">
+          <h2 className="w3-h2" style={{ fontSize: 'clamp(2.25rem, 5vw, 4.5rem)' }}>Não somos dependentes de uma única solução. Somos um sistema integrado.</h2>
+          <p className="w3-lead">O que nos posiciona de forma distinta:</p>
+          <p className="w3-label" style={{ marginTop: 20 }}>Diferencial Competitivo</p>
         </div>
-
-        {/* Grid — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {diferenciais.map((item, index) => (
-            <div key={index} className="bg-[#0D0D0D] border border-[#262626] rounded-[11.3px] p-6 odm-pillar">
-              <div className="odm-pillar__icon mb-4">
-                {item.icon}
-              </div>
-              <h3 className="text-white text-[19.3px] font-semibold mb-2 leading-tight">{item.title}</h3>
-              <p className="text-[#939393] text-[13.6px] leading-[1.3]">{item.description}</p>
-            </div>
-          ))}
-        </div>
+        <ul className="w3-dif__list">
+          {diferenciais.map((d) => <li key={d.title}><h3>{d.title}</h3><p>{d.description}</p></li>)}
+        </ul>
       </div>
     </section>
   )

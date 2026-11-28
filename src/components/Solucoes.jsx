@@ -134,84 +134,34 @@ const services = [
   },
 ]
 
+const WA = 'https://api.whatsapp.com/send/?phone=5568992523482&text&type=phone_number&app_absent=0'
+
 export default function Solucoes() {
-  const firstRow = services.slice(0, 3)
-  const secondRow = services.slice(3, 5)
-
   return (
-    <section id="solucoes" className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="text-center mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">Nossas Soluções</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-4">Soluções do Ecossistema W3</h2>
-          <p className="text-[#939393] text-[15px] md:text-[20px] max-w-[577px] mx-auto leading-[1.3]">
-            Somos um modelo integrado por unidades estratégicas que garantem 100% do resultado do seu ecommerce
-          </p>
+    <section id="solucoes" className="w3-sec w3-alt">
+      <div className="w3-wrap">
+        <div className="w3-sol__head">
+          <div>
+            <h2 className="w3-h2">Soluções do Ecossistema W3</h2>
+            <p className="w3-label" style={{ marginTop: 20 }}>Nossas Soluções</p>
+          </div>
+          <p className="w3-lead">Somos um modelo integrado por unidades estratégicas que garantem 100% do resultado do seu ecommerce</p>
         </div>
-
-        {/* Row 1 — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {firstRow.map((service, index) => (
-            <ServiceCard key={index} service={service} id={index === 0 ? 'mentoria-ames' : undefined} />
-          ))}
-        </div>
-
-        {/* Row 2 — 1 col mobile, 2 col tablet, 2 centered desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-center gap-4">
-          {secondRow.map((service, index) => (
-            <div key={index} className="lg:w-[calc((100%-2*16px)/3)]">
-              <ServiceCard service={service} />
-            </div>
+        <div>
+          {services.map((s, i) => (
+            <article key={s.title} className="w3-row" id={i === 0 ? 'mentoria-ames' : undefined}>
+              <h3>{s.title}</h3>
+              <div className="w3-row__body">
+                <p>{s.description}</p>
+                <ul className="w3-bul">
+                  {s.bullets.map((b, j) => <li key={j}>{b.bold && <b>{b.bold}</b>}{b.rest}</li>)}
+                </ul>
+                <a className="w3-cta" href={WA} target="_blank" rel="noopener noreferrer">{s.cta} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
-  )
-}
-
-function ServiceCard({ service, id }) {
-  return (
-    <div id={id} className="relative bg-[#0D0D0D] border border-[#262626] rounded-[9px] p-6 flex flex-col h-full odm-sol">
-      {/* Brand logo */}
-      <div className="mb-4">
-        <img
-          src={service.logo}
-          alt={service.title}
-          width={service.logoW}
-          height={service.logoH}
-          loading="lazy"
-          decoding="async"
-          style={{ height: `${service.logoH}px`, width: 'auto' }}
-        />
-      </div>
-
-      {/* Description */}
-      <p className="text-[#939393] text-[12px] leading-[1.3] mb-4">{service.description}</p>
-
-      {/* Bullets */}
-      <ul className="space-y-[10px] mb-5 flex-1">
-        {service.bullets.map((bullet, i) => (
-          <li key={i} className="text-[#939393] text-[12px] flex items-start gap-2" style={{ lineHeight: 1.5 }}>
-            <span className="flex-shrink-0"><CheckIcon /></span>
-            <span>
-              {bullet.bold && <span className="text-white font-semibold">{bullet.bold}</span>}
-              {bullet.rest}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* CTA — link de texto, não botão sólido: cinco barras laranja idênticas
-          na mesma tela impedem qualquer uma de ser a ação principal. O botão
-          sólido volta a ser exclusivo do "Fale conosco". Estilo em motion.css. */}
-      <a
-        href="https://api.whatsapp.com/send/?phone=5568992523482&text&type=phone_number&app_absent=0"
-        className="odm-sol-cta flex items-center gap-2 font-bold uppercase tracking-wide mt-auto"
-      >
-        {service.cta}
-        <ArrowIcon />
-      </a>
-    </div>
   )
 }
