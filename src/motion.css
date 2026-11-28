@@ -896,3 +896,46 @@
     animation: none !important;
   }
 }
+
+/* --- nova versão: coreografia de entrada + nav ------------------------
+   Entrada única no load: fundo assenta (scale 1.06 → 1), grade surge,
+   título → subtítulo → provas sobem em cascata (60–90ms entre eles,
+   não uniforme). Só transform/opacity, curva --odm-ease-out. */
+@keyframes odm-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes odm-settle { from { transform: scale(1.06); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes odm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes odm-nav-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes odm-menu-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.odm-hero__bg { animation: odm-settle 1100ms var(--odm-ease-out) both; }
+.odm-hero__grid { animation: odm-fade 900ms var(--odm-ease-out) 200ms both; }
+.odm-hero__title { animation: odm-rise 700ms var(--odm-ease-out) 120ms both; }
+.odm-hero__sub { animation: odm-rise 700ms var(--odm-ease-out) 210ms both; }
+.odm-hero__proof > * { animation: odm-rise 600ms var(--odm-ease-out) both; }
+.odm-hero__proof > :nth-child(1) { animation-delay: 320ms; }
+.odm-hero__proof > :nth-child(2) { animation-delay: 390ms; }
+.odm-hero__proof > :nth-child(3) { animation-delay: 480ms; }
+.odm-nav { animation: odm-nav-in 500ms var(--odm-ease-out) both; }
+/* menu mobile nasce do topo (origem na barra), 220ms */
+.odm-mnav { transform-origin: top center; animation: odm-menu-in 220ms var(--odm-ease-out) both; }
+
+/* links do nav: sublinhado laranja que cresce da esquerda */
+.odm-nav__link { position: relative; padding-block: 4px; }
+.odm-nav__link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: #f55900; transform: scaleX(0); transform-origin: left;
+  transition: transform 220ms var(--odm-ease-out);
+}
+.odm-nav__cta { transition: transform 140ms var(--odm-ease-out), background-color 160ms; }
+.odm-nav__cta:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .odm-nav__link:hover::after { transform: scaleX(1); }
+  .odm-nav__cta:hover { transform: translateY(-1px); }
+  .odm-nav__cta:hover svg { transform: translate(2px, -2px); }
+}
+.odm-nav__cta svg { transition: transform 200ms var(--odm-ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .odm-hero__bg, .odm-hero__grid, .odm-hero__title, .odm-hero__sub,
+  .odm-hero__proof > *, .odm-nav, .odm-mnav { animation-name: odm-fade; animation-duration: 200ms; animation-delay: 0ms; }
+}

@@ -5,7 +5,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-[75px] bg-black/50 backdrop-blur-sm border-b border-[#242424]">
+      <nav className="odm-nav fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-10 h-[75px] bg-black/50 backdrop-blur-sm border-b border-[#242424]">
         {/* Logo */}
         <div className="flex items-center">
           <img src="/images/logo-grupow3.svg" alt="Grupo W3" width="100" height="30" decoding="async" style={{ height: '30px', width: 'auto' }} />
@@ -13,16 +13,16 @@ export default function Navbar() {
 
         {/* Desktop nav links */}
         <div className="hidden md:flex items-center gap-8">
-          <a href="#quem-somos" className="text-[#939393] hover:text-white transition-colors text-[12.6px]">Quem Somos</a>
-          <a href="#solucoes" className="text-[#939393] hover:text-white transition-colors text-[12.6px]">Soluções</a>
-          <a href="#cases" className="text-[#939393] hover:text-white transition-colors text-[12.6px]">Cases</a>
-          <a href="#diferenciais" className="text-[#939393] hover:text-white transition-colors text-[12.6px]">Diferenciais</a>
+          <a href="#quem-somos" className="text-[#939393] hover:text-white transition-colors text-[12.6px] odm-nav__link">Quem Somos</a>
+          <a href="#solucoes" className="text-[#939393] hover:text-white transition-colors text-[12.6px] odm-nav__link">Soluções</a>
+          <a href="#cases" className="text-[#939393] hover:text-white transition-colors text-[12.6px] odm-nav__link">Cases</a>
+          <a href="#diferenciais" className="text-[#939393] hover:text-white transition-colors text-[12.6px] odm-nav__link">Diferenciais</a>
         </div>
 
         {/* Desktop CTA */}
         <a
           href="https://api.whatsapp.com/send/?phone=5568992523482&text&type=phone_number&app_absent=0"
-          className="hidden md:flex items-center gap-2 bg-[#F55900] text-[#F2F2F2] text-[9.5px] font-bold px-5 py-3 rounded-[9.5px] hover:bg-orange-600 transition-colors uppercase tracking-wide"
+          className="odm-nav__cta hidden md:flex items-center gap-2 bg-[#F55900] text-[#F2F2F2] text-[9.5px] font-bold px-5 py-3 rounded-[9.5px] hover:bg-orange-600 transition-colors uppercase tracking-wide"
         >
           fale conosco
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

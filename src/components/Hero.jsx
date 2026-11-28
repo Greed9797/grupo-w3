@@ -6,7 +6,7 @@ export default function Hero() {
     >
       {/* Background image with orange color blend */}
       <div
-        className="absolute"
+        className="absolute odm-hero__bg"
         style={{
           top: 0, left: 0, right: 0, bottom: 0,
           backgroundImage: `linear-gradient(rgb(245,89,0), rgb(245,89,0)), url('/images/hero-bg.webp')`,
@@ -28,7 +28,7 @@ export default function Hero() {
 
       {/* Grid overlay */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none odm-hero__grid"
         style={{
           backgroundImage:
             'linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)',
