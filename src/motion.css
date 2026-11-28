@@ -262,9 +262,11 @@
     color 160ms var(--odm-ease-out);
 }
 
-.odm-gal__arrow:hover:not(:disabled) {
-  border-color: #f55900;
-  color: #ff7a33;
+@media (hover: hover) and (pointer: fine) {
+  .odm-gal__arrow:hover:not(:disabled) {
+    border-color: #f55900;
+    color: #ff7a33;
+  }
 }
 
 .odm-gal__arrow:focus-visible {
@@ -348,9 +350,12 @@
 
 .odm-mnav > a:not([style]):last-of-type { border-bottom: 0; }
 
-.odm-mnav > a:not([style]):hover,
 .odm-mnav > a:not([style]):focus-visible {
   color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .odm-mnav > a:not([style]):hover { color: #ffffff; }
 }
 
 .odm-mnav > a:focus-visible {
@@ -533,11 +538,17 @@
 
 /* Hover clareia o laranja (L +0.08 em OKLch) — contraste sobe, nunca
    cai, e a borda acompanha para o alvo inteiro responder. */
-.odm-sol:hover .odm-sol-cta,
-.odm-sol-cta:hover,
 .odm-sol-cta:focus-visible {
   color: #ff7a33;
   border-top-color: #f55900;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .odm-sol:hover .odm-sol-cta,
+  .odm-sol-cta:hover {
+    color: #ff7a33;
+    border-top-color: #f55900;
+  }
 }
 
 .odm-sol-cta:focus-visible {
@@ -552,16 +563,20 @@
   transition: transform 160ms var(--odm-ease-out);
 }
 
-.odm-sol:hover .odm-sol-cta svg,
-.odm-sol-cta:hover svg {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .odm-sol:hover .odm-sol-cta svg,
+  .odm-sol-cta:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .odm-sol {
   transition: border-color 160ms var(--odm-ease-out);
 }
 
-.odm-sol:hover { border-color: #3a3a3a; }
+@media (hover: hover) and (pointer: fine) {
+  .odm-sol:hover { border-color: #3a3a3a; }
+}
 
 @media (max-width: 767px) {
   /* Link de texto no dedo precisa de alvo de 44px — o filete continua
@@ -716,7 +731,9 @@
   transition: transform 320ms var(--odm-ease-out);
 }
 
-.odm-wall__item:hover img { transform: scale(1.03); }
+@media (hover: hover) and (pointer: fine) {
+  .odm-wall__item:hover img { transform: scale(1.03); }
+}
 
 /* O player entra no lugar do poster, dentro do mesmo recorte 9:16. Nada de
    overlay por cima: o link some junto com o poster, senão ele engoliria os
@@ -761,9 +778,12 @@
 
 /* Hover/foco clareiam o laranja (L +0.08 em OKLch); o triângulo segue
    preto, então o contraste sobe em vez de cair. */
-.odm-wall__item:hover .odm-wall__play,
 .odm-wall__item:has(.odm-wall__link:focus-visible) .odm-wall__play {
   background: #ff7a33;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .odm-wall__item:hover .odm-wall__play { background: #ff7a33; }
 }
 
 .odm-wall__caption {
