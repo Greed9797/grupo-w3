@@ -20,6 +20,18 @@
     {
       "source": "/educacao/:path*",
       "destination": "https://mentoria-ames-preview.vercel.app/educacao/:path*"
+    },
+    {
+      "source": "/marketplace",
+      "destination": "https://lp-consultoria-marketplace-preview.vercel.app/marketplace"
+    },
+    {
+      "source": "/marketplace/",
+      "destination": "https://lp-consultoria-marketplace-preview.vercel.app/marketplace"
+    },
+    {
+      "source": "/marketplace/:path*",
+      "destination": "https://lp-consultoria-marketplace-preview.vercel.app/marketplace/:path*"
     }
   ]
 }
