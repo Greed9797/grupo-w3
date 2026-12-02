@@ -7,6 +7,10 @@ export default function Footer() {
           <img src="/images/logo-grupow3.svg" alt="Grupo W3" width="107" height="32" loading="lazy" decoding="async" style={{ height: '32px', width: 'auto' }} />
         </div>
 
+        <a href="/marketplace" className="text-[#939393] hover:text-white transition-colors text-[12px] font-semibold py-2">
+          Consultoria de marketplace
+        </a>
+
         <p className="text-[#939393] text-[12px] font-semibold text-center">
           © 2026 Grupo W3. Todos os direitos reservados.
         </p>
