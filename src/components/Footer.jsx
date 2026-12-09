@@ -12,7 +12,10 @@ export default function Footer() {
         </a>
 
         <p className="text-[#939393] text-[12px] font-semibold text-center">
-          © 2026 Grupo W3. Todos os direitos reservados.
+          © 2026 Grupo W3. Todos os direitos reservados.{' '}
+          <a href="/politica-de-privacidade/" className="hover:text-[#F55900] transition-colors underline underline-offset-2">
+            Política de Privacidade
+          </a>
         </p>
       </div>
     </footer>

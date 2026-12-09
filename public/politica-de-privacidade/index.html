@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Política de Privacidade do Grupo W3 (W3 Ecommerce). Entenda como tratamos seus dados pessoais, em conformidade com a LGPD." />
+  <meta name="robots" content="index, follow" />
+  <title>Política de Privacidade — Grupo W3 | W3 Ecommerce</title>
+  <link rel="canonical" href="https://w3ecommerce.com.br/politica-de-privacidade/" />
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script async src="https://track.w3bsite.com.br/px.js" data-site="w3ecommerce"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+    a { color: #F55900; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 1rem 2rem; background: rgba(0,0,0,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .btn-home { display: inline-flex; align-items: center; gap: .5rem; color: #fff; text-decoration: none; font-size: .875rem; font-weight: 600; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: .55rem 1rem; transition: opacity .2s; }
+    .btn-home:hover { opacity: .8; }
+    .page-hero { padding: 9rem 1.5rem 4rem; text-align: center; position: relative; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .page-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(245,89,0,.08) 0%, transparent 70%); }
+    .page-hero-tag { display: inline-flex; align-items: center; gap: .4rem; background: rgba(245,89,0,.07); border: 1px solid rgba(245,89,0,.22); color: rgba(255,255,255,.7); border-radius: 999px; padding: .35rem 1rem; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .page-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; margin-bottom: .75rem; }
+    .page-hero h1 span { background: linear-gradient(90deg,#F55900,#ff7a29); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-hero p { color: rgba(255,255,255,.4); font-size: .95rem; max-width: 540px; margin: 0 auto; line-height: 1.7; }
+    .main-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem 6rem; display: grid; grid-template-columns: 220px 1fr; gap: 4rem; align-items: start; }
+    @media (max-width: 767px) { .main-wrap { grid-template-columns: 1fr; gap: 2rem; } .sidebar { display: none; } }
+    .sidebar { position: sticky; top: 90px; }
+    .sidebar-title { font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .75rem; }
+    .sidebar-links { list-style: none; display: flex; flex-direction: column; gap: .1rem; }
+    .sidebar-links a { display: block; color: rgba(255,255,255,.35); text-decoration: none; font-size: .82rem; padding: .35rem .75rem; border-left: 2px solid rgba(255,255,255,.07); transition: color .2s, border-left-color .2s; }
+    .sidebar-links a:hover { color: rgba(255,255,255,.7); border-left-color: rgba(245,89,0,.4); }
+    .sidebar-links a.current { color: #F55900; border-left-color: #F55900; }
+    .company-card { margin-top: 2rem; background: rgba(245,89,0,.05); border: 1px solid rgba(245,89,0,.15); border-radius: 10px; padding: 1rem 1.25rem; }
+    .company-card-title { font-size: .72rem; font-weight: 600; color: rgba(249,115,22,.7); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6rem; }
+    .company-card p { font-size: .78rem; color: rgba(255,255,255,.4); line-height: 1.7; }
+    .company-card strong { color: rgba(255,255,255,.65); font-weight: 500; }
+    .content { min-width: 0; }
+    .doc-meta { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .doc-meta-item { font-size: .78rem; color: rgba(255,255,255,.3); display: flex; align-items: center; gap: .4rem; }
+    .doc-meta-item span { color: rgba(249,115,22,.7); }
+    .policy-block { margin-bottom: 2.75rem; scroll-margin-top: 100px; }
+    .policy-block h2 { font-size: 1rem; font-weight: 700; color: #fff; letter-spacing: -.01em; margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+    .policy-block h2 .clause-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; flex-shrink: 0; background: rgba(245,89,0,.12); border: 1px solid rgba(245,89,0,.25); color: #F55900; font-size: .72rem; font-weight: 700; }
+    .policy-block p { color: rgba(255,255,255,.5); font-size: .88rem; line-height: 1.9; margin-bottom: .85rem; }
+    .policy-block p:last-child { margin-bottom: 0; }
+    .policy-block ul { list-style: none; padding: 0; margin: .5rem 0 .85rem; }
+    .policy-block ul li { color: rgba(255,255,255,.45); font-size: .87rem; line-height: 1.8; padding: 0 0 .25rem 1.4rem; position: relative; }
+    .policy-block ul li::before { content: '—'; position: absolute; left: 0; color: rgba(249,115,22,.45); font-size: .8rem; font-weight: 400; }
+    .policy-block strong, .hl { color: rgba(255,255,255,.75); }
+    hr.divider { border: none; border-top: 1px solid rgba(255,255,255,.05); margin: 0 0 2.75rem; }
+    .contact-box { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 10px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+    .contact-box p { margin-bottom: .5rem; }
+    .contact-box p:last-child { margin-bottom: 0; }
+    footer { background: #080808; border-top: 1px solid rgba(255,255,255,.05); padding: 2rem 1.5rem; text-align: center; }
+    .footer-copy { font-size: .8rem; color: rgba(255,255,255,.25); margin-top: .75rem; }
+    .footer-copy a { color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-copy a:hover { color: rgba(249,115,22,.7); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" aria-label="Grupo W3 — página inicial"><img src="/images/logo-grupow3.svg" alt="Grupo W3" width="100" height="30" /></a>
+    <a href="/" class="btn-home">← Voltar ao site</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Documento Legal</div>
+  <h1>Política de <span>Privacidade</span></h1>
+  <p>Como o Grupo W3 coleta, trata e armazena seus dados pessoais, em conformidade com a LGPD.</p>
+</div>
+
+<div class="main-wrap">
+  <aside class="sidebar">
+    <div class="sidebar-title">Nesta página</div>
+    <ul class="sidebar-links">
+      <li><a href="#introducao" class="current">1. Introdução</a></li>
+      <li><a href="#conceitos">2. Conceitos</a></li>
+      <li><a href="#dados-tratados">3. Dados Tratados</a></li>
+      <li><a href="#compartilhamento">4. Compartilhamento</a></li>
+      <li><a href="#armazenamento">5. Armazenamento</a></li>
+      <li><a href="#direitos">6. Direitos do Titular</a></li>
+      <li><a href="#seguranca">7. Segurança</a></li>
+      <li><a href="#alteracoes">8. Alterações</a></li>
+      <li><a href="#contato">9. Contato</a></li>
+    </ul>
+    <div class="company-card">
+      <div class="company-card-title">Responsável</div>
+      <p><strong>Grupo W3</strong><br />Marca: <strong>W3 Ecommerce</strong><br />Blumenau – SC</p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div class="doc-meta">
+      <div class="doc-meta-item">Versão em vigor desde <span>9 de dezembro de 2026</span></div>
+      <div class="doc-meta-item">Última revisão: <span>9 de dezembro de 2026</span></div>
+    </div>
+
+    <div class="policy-block" id="introducao">
+      <h2><span class="clause-num">1</span> Introdução</h2>
+      <p>Esta Política de Privacidade ("Política") se aplica a todos os serviços prestados pelo <strong>Grupo W3</strong>, sob a marca <strong>W3 Ecommerce</strong>, com base estratégica em Blumenau/SC, incluindo o site <strong>w3ecommerce.com.br</strong> e seus canais oficiais de contato e atendimento.</p>
+      <p>Visando proteger a sua privacidade, além de garantir a liberdade e o exercício de direitos ao titular de dados, o Grupo W3 apresenta a presente Política. Ela se aplica ao site e aos serviços de consultoria e aceleração de e-commerce do Grupo W3. Este documento tem o objetivo de informar, de forma clara e objetiva, como é realizada a coleta, o tratamento e o armazenamento de dados pessoais necessários para a prestação de seus serviços.</p>
+      <p>Ao utilizar o site, os canais de atendimento e demais recursos disponibilizados pelo Grupo W3, o titular dos dados declara-se ciente desta Política. Caso não concorde com o tratamento de suas informações pessoais, na forma prevista nesta Política, deverá se abster de utilizar os serviços.</p>
+      <p>Caso o usuário seja Pessoa Jurídica, algumas condições previstas nesta Política poderão não ser aplicáveis, nos termos da Lei nº 13.709/2018 (LGPD).</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="conceitos">
+      <h2><span class="clause-num">2</span> Conceitos</h2>
+      <p>Sem prejuízo de outras definições constantes nesta Política, as palavras e expressões abaixo indicadas, sempre que utilizadas com a primeira letra maiúscula, terão as seguintes definições:</p>
+      <ul>
+        <li><strong>"LGPD":</strong> Lei Geral de Proteção de Dados, legislação brasileira nº 13.709/2018, que regula o tratamento, proteção e privacidade de Dados Pessoais.</li>
+        <li><strong>"Titular de dados pessoais":</strong> toda pessoa natural a quem se referem os dados que são objeto de tratamento.</li>
+        <li><strong>"Dados Pessoais":</strong> informações relacionadas a pessoa natural identificada ou identificável. Exemplos: nome completo, endereço, número de telefone, e-mail, data de nascimento e número de documentos oficiais (RG, CPF/MF, dentre outros).</li>
+        <li><strong>"ANPD":</strong> Autoridade Nacional de Proteção de Dados, órgão da administração pública federal responsável por zelar, implementar e fiscalizar o cumprimento da LGPD.</li>
+        <li><strong>"Tratamento":</strong> toda operação realizada com dados pessoais, como coleta, produção, recepção, classificação, utilização, acesso, reprodução, transmissão, distribuição, processamento, arquivamento, armazenamento, eliminação, avaliação, modificação, comunicação, transferência, difusão ou extração.</li>
+        <li><strong>"Encarregado de dados (DPO)":</strong> pessoa indicada pelo controlador e/ou operador para atuar como canal de comunicação entre o controlador, os Titulares dos dados e a ANPD.</li>
+        <li><strong>"Plataforma":</strong> ambiente digital do Grupo W3, incluindo o site w3ecommerce.com.br e demais recursos disponibilizados ao Usuário.</li>
+      </ul>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="dados-tratados">
+      <h2><span class="clause-num">3</span> Dados Pessoais Tratados pelo Grupo W3 e suas Finalidades</h2>
+      <p>O Grupo W3 poderá tratar Dados Pessoais conforme a necessidade, a adequação e a finalidade, para viabilizar seus serviços, cumprir obrigações legais/regulatórias e melhorar a experiência do usuário.</p>
+      <p>Os Dados Pessoais tratados podem incluir, conforme aplicável:</p>
+      <ul>
+        <li><strong>Dados de contato e cadastro:</strong> nome completo, firma ou denominação social, número de CPF/MF ou CNPJ, telefone, endereço, filiação e endereço de e-mail, informados em formulários, propostas e canais de atendimento.</li>
+        <li><strong>Execução dos serviços:</strong> informações necessárias para a consultoria e a aceleração de e-commerce, incluindo dados de lojas, marketplaces, campanhas e operações dos clientes.</li>
+        <li><strong>Recrutamento e seleção:</strong> nome, foto, e-mail, dados para contato e informações referentes à carreira.</li>
+        <li><strong>Atendimento de suporte:</strong> nome, e-mail, CPF/CNPJ e demais informações relacionadas à dúvida ou demanda direcionada ao Grupo W3.</li>
+        <li><strong>Direcionamento de marketing digital:</strong> nome, e-mail e telefone, quando aplicável e observado o fundamento legal correspondente.</li>
+        <li><strong>Registro de acesso ao site:</strong> informações referentes à data e hora de uso do site a partir de um determinado endereço IP, incluindo cookies e identificadores de acesso.</li>
+      </ul>
+      <p>Além das finalidades citadas, o Grupo W3 pode tratar Dados Pessoais para:</p>
+      <ul>
+        <li>Desenvolver, manter e melhorar produtos e serviços</li>
+        <li>Cumprir obrigações legais e regulatórias</li>
+        <li>Prevenir fraudes e reforçar a segurança de usuários e operações</li>
+        <li>Fornecer produtos e serviços solicitados em site, plataforma e canais oficiais</li>
+        <li>Analisar dados de uso técnico e, quando aplicável, informações de localização aproximada (ex.: por IP), visando segurança e melhoria do serviço</li>
+      </ul>
+      <p>O Grupo W3 também pode obter Dados Pessoais a partir de bases públicas e/ou privadas, quando permitido, com base em fundamento legal aplicável (por exemplo, legítimo interesse e/ou cumprimento de obrigação legal/regulatória e/ou execução de contrato).</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="compartilhamento">
+      <h2><span class="clause-num">4</span> Compartilhamento de Dados Pessoais</h2>
+      <p>Os Dados Pessoais do titular podem ser compartilhados, quando necessário e de forma compatível com as finalidades informadas, com:</p>
+      <ul>
+        <li>Parceiros, prestadores de serviços e fornecedores, para viabilizar os serviços contratados, a operação da plataforma, o suporte, a infraestrutura tecnológica, a prevenção a fraudes e o atendimento</li>
+        <li>Autoridades competentes, quando requisitado, para apuração de condutas ilícitas ou cumprimento de obrigação legal/regulatória</li>
+        <li>Terceiros para proteção dos interesses do Grupo W3 em qualquer tipo de conflito, inclusive demandas administrativas e judiciais</li>
+        <li>Partes envolvidas em operações societárias que envolvam o Grupo W3, como fusão, cisão, aquisição, incorporação ou reorganização societária</li>
+      </ul>
+      <p>Ao compartilhar dados, o Grupo W3 adotará medidas técnicas e organizacionais adequadas, visando à privacidade, à confidencialidade e à integridade das informações, exigindo de terceiros padrão compatível de segurança e proteção de dados, conforme a legislação aplicável.</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="armazenamento">
+      <h2><span class="clause-num">5</span> Diretrizes de Armazenamento e Exclusão de Dados Pessoais</h2>
+      <p>O Grupo W3 poderá armazenar Dados Pessoais e demais informações do titular quando houver necessidade para a execução dos serviços, legítimo interesse, bem como para cumprimento de exigência legal, regulatória ou determinação de autoridades competentes.</p>
+      <p>Em regra, os dados pessoais relacionados ao cadastro poderão ser armazenados enquanto o usuário mantiver cadastro ativo e utilizar os serviços. Contudo, tais dados poderão ser mantidos mesmo após o encerramento da relação, quando necessário:</p>
+      <ul>
+        <li>Para manutenção de registros de operações e auditorias</li>
+        <li>Para atendimento de obrigações legais e regulatórias</li>
+        <li>Para a produção e preservação de prova</li>
+        <li>Para atendimento a prazos prescricionais e/ou prazos exigidos por normas aplicáveis ao setor e/ou por autoridades competentes</li>
+      </ul>
+      <p>Quando aplicável, o Grupo W3 promoverá a eliminação, a anonimização ou o bloqueio dos dados, observadas as hipóteses legais de retenção.</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="direitos">
+      <h2><span class="clause-num">6</span> Direitos e Responsabilidades do Titular de Dados</h2>
+      <p>A LGPD prevê direitos ao titular, que podem ser exercidos nos termos do art. 18, incluindo:</p>
+      <ul>
+        <li>Confirmação da existência de tratamento de dados pessoais</li>
+        <li>Acesso aos dados pessoais</li>
+        <li>Correção de dados incompletos, inexatos ou desatualizados</li>
+        <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD</li>
+        <li>Eliminação dos dados tratados com consentimento, quando aplicável</li>
+        <li>Informação sobre compartilhamento de dados com terceiros</li>
+        <li>Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa, quando aplicável</li>
+        <li>Revogação do consentimento, quando aplicável</li>
+        <li>Solicitar revisão de decisões automatizadas, quando aplicável</li>
+        <li>Portabilidade a outro fornecedor de serviço ou produto, mediante requisição expressa, observados segredos comercial e industrial e regulamentação da ANPD</li>
+        <li>Direito de petição perante a ANPD</li>
+      </ul>
+      <p>Para exercer seus direitos, o titular pode entrar em contato pelos canais indicados nesta Política.</p>
+      <p>Também cabe ao titular:</p>
+      <ul>
+        <li>Inserir informações verdadeiras e atualizadas</li>
+        <li>Manter a confidencialidade de sua conta e senha</li>
+        <li>Adotar cautela ao compartilhar dados com terceiros</li>
+        <li>Cumprir as determinações e procedimentos previstos nesta Política</li>
+      </ul>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="seguranca">
+      <h2><span class="clause-num">7</span> Medidas de Segurança</h2>
+      <p>As informações pessoais tratadas pelo Grupo W3 são armazenadas em ambientes com medidas de segurança compatíveis com padrões de mercado, incluindo mecanismos de proteção e controles de acesso, buscando reduzir riscos de perda, roubo, uso indevido, alteração e acesso não autorizado.</p>
+      <p>O Grupo W3 emprega medidas de segurança, como (quando aplicável) firewalls, criptografia, monitoramento, controles de acesso e procedimentos internos de governança e gestão de incidentes.</p>
+      <p>Apesar dos esforços, o titular também é responsável por proteger e manter a privacidade de seu cadastro, credenciais e Dados Pessoais. O Grupo W3 não se responsabiliza por dados que o usuário compartilhar com terceiros ou por acessos indevidos decorrentes de falta de zelo do titular.</p>
+      <p>Em caso de suspeita ou confirmação de incidente de segurança que possa acarretar risco ou dano relevante, o Grupo W3 adotará medidas para mitigar impactos e, quando aplicável, comunicará titulares e autoridades competentes, nos termos da legislação.</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="alteracoes">
+      <h2><span class="clause-num">8</span> Alterações desta Política</h2>
+      <p>O Grupo W3 reserva-se o direito de realizar correções, alterações ou aditamentos nesta Política a qualquer momento. A versão atualizada permanecerá disponível em seus canais oficiais — nesta mesma página —, com a respectiva data de atualização, quando aplicável.</p>
+    </div>
+    <hr class="divider" />
+
+    <div class="policy-block" id="contato">
+      <h2><span class="clause-num">9</span> Contato</h2>
+      <p>Qualquer dúvida sobre esta Política de Privacidade, bem como solicitações relacionadas aos direitos do titular, podem ser encaminhadas pelos canais abaixo:</p>
+      <div class="contact-box">
+        <p><strong>E-mail:</strong> <a href="mailto:dpo@w3educacao.com.br">dpo@w3educacao.com.br</a></p>
+        <p><strong>Grupo W3</strong> — Marca W3 Ecommerce<br /><span>Blumenau – SC</span></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <img src="/images/logo-grupow3.svg" alt="Grupo W3" width="107" height="32" loading="lazy" />
+  <p class="footer-copy">© 2026 Grupo W3. Todos os direitos reservados. &nbsp;·&nbsp; <a href="/politica-de-privacidade/">Política de Privacidade</a></p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.policy-block[id]');
+  const links = document.querySelectorAll('.sidebar-links a');
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        links.forEach(function(l) { l.classList.remove('current'); });
+        const active = document.querySelector('.sidebar-links a[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('current');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(function(s) { observer.observe(s); });
+</script>
+</body>
+</html>
