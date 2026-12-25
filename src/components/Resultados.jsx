@@ -2,10 +2,10 @@ import { useRef, useState } from 'react'
 import SemQuebra from './SemQuebra'
 
 const DEPOIMENTOS = [
-  { id: 'TqbCf0wx0Bo', destaque: '+50%', frase: 'na conta do Mercado Livre' },
-  { id: '3A67zFdPMjY', destaque: '100%', frase: 'de crescimento mês a mês' },
-  { id: '6oZ7ZuU7ASs', destaque: '+R$ 3 milhões', frase: 'de aumento na receita' },
-  { id: 'ChJJWCSxh3I', destaque: 'Totalmente adaptável', frase: 'ao meu nicho' },
+  { id: 'TqbCf0wx0Bo', marca: 'BMA Acrílicos', foto: 'case-bma', logo: 'case-bma-logo', destaque: '+50%', frase: 'na conta do Mercado Livre' },
+  { id: '3A67zFdPMjY', marca: 'Champion Dogs', foto: 'case-champion', destaque: '100%', frase: 'de crescimento mês a mês' },
+  { id: '6oZ7ZuU7ASs', marca: 'The Gregs', foto: 'case-gregs', logo: 'case-gregs-logo', destaque: '+R$ 3 milhões', frase: 'de aumento na receita' },
+  { id: 'ChJJWCSxh3I', marca: 'GM Rosa do Deserto', foto: 'case-gm', logo: 'case-gm-logo', destaque: 'Totalmente adaptável', frase: 'ao meu nicho' },
 ]
 const CHEGOU = ['Margem comprimida', 'Dependência de tráfego', 'Falta de previsibilidade']
 const SAIU = ['Reorganização financeira', 'Estrutura multi-canal', 'Melhoria em ROAS', 'Escala com controle de margem']
@@ -14,13 +14,13 @@ const AME_KIDS = ['Múltiplos 7 dígitos anuais', 'Estrutura multi-canal', 'Oper
 // nocookie: nada é gravado no navegador de quem só passa pela seção.
 const embedUrl = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`
 
-function Depoimento({ id, foto, destaque, frase, assistir }) {
+function Depoimento({ id, marca, foto, logo, destaque, frase, assistir }) {
   return (
     <a
       href={`https://www.youtube.com/shorts/${id}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Assistir ao depoimento: ${destaque} ${frase}`}
+      aria-label={`Assistir ao depoimento: ${marca}, ${destaque} ${frase}`}
       onClick={(e) => {
         // Ctrl/Cmd + clique continua abrindo o vídeo em outra aba.
         if (e.metaKey || e.ctrlKey || e.shiftKey) return
@@ -29,8 +29,11 @@ function Depoimento({ id, foto, destaque, frase, assistir }) {
       }}
       className="group flex gap-4 rounded-[28px] bg-noite p-2.5 text-white lg:gap-8 lg:rounded-[36px] lg:p-3.5 lg:pr-8"
     >
-      <img src={foto} alt="" width="620" height="425" loading="lazy" decoding="async" className="h-[200px] w-[clamp(96px,60vw-86px,148px)] shrink-0 rounded-[20px] object-cover lg:h-[320px] lg:w-[41%] lg:rounded-3xl" />
-      <span className="flex min-w-0 flex-col justify-between py-2 lg:py-3.5">
+      <img src={`/images/home/${foto}.webp`} alt="" width="640" height="800" loading="lazy" decoding="async" className="min-h-[200px] w-[clamp(96px,60vw-86px,148px)] shrink-0 self-stretch rounded-[20px] object-cover lg:h-[320px] lg:w-[41%] lg:rounded-3xl" />
+      <span className="flex min-w-0 flex-col justify-between gap-3 py-2 lg:py-3.5">
+        {logo
+          ? <img src={`/images/home/${logo}.webp`} alt="" loading="lazy" decoding="async" className="h-11 w-auto self-start lg:h-16" />
+          : <span className="flex min-h-11 items-center text-[19px] font-semibold leading-tight lg:min-h-16 lg:text-[26px]">{marca}</span>}
         <span className="flex flex-col gap-1.5 lg:gap-2">
           <strong className="titulo-m text-balance">{destaque}</strong>
           <span className="text-[15px] leading-normal text-claro-suave lg:text-[20px]">{frase}</span>
@@ -75,8 +78,8 @@ export default function Resultados() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-2 lg:gap-4">
-          {DEPOIMENTOS.map((d, i) => (
-            <Depoimento key={d.id} {...d} foto={`/images/home/depoimento-${i + 1}-rosto.webp`} assistir={() => assistir(d)} />
+          {DEPOIMENTOS.map((d) => (
+            <Depoimento key={d.id} {...d} assistir={() => assistir(d)} />
           ))}
         </div>
 
@@ -118,7 +121,7 @@ export default function Resultados() {
         {tocando && (
           <iframe
             src={embedUrl(tocando.id)}
-            title={`Depoimento de cliente: ${tocando.destaque} ${tocando.frase}`}
+            title={`Depoimento: ${tocando.marca}, ${tocando.destaque} ${tocando.frase}`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
             className="aspect-[9/16] w-[min(400px,calc(100vw-32px),calc((100dvh-120px)*9/16))] rounded-3xl bg-noite-alta"

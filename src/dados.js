@@ -12,7 +12,7 @@ export const SOLUCOES = [
     itens: ['Mais vendas', 'Mais lucro', 'Recompra'],
     acao: 'Conhecer a Mentoria AMES',
     href: '/educacao',
-    foto: { src: img('painel-ames.webp'), fechada: '47% 44%', aberta: '50% 39%' },
+    foto: { src: img('painel-ames.webp'), fechada: '47% 44%', aberta: '39%' },
     logo: { claro: '/images/logo-mentoria.svg', escuro: img('logo-mentoria-escuro.svg'), w: 195, h: 20 },
   },
   {
@@ -24,7 +24,7 @@ export const SOLUCOES = [
     itens: ['Custo controlado', 'Estrutura de funil', 'ROAS consistente', 'Conversão'],
     acao: 'Conhecer a W3 Tráfego Pago',
     href: 'https://w3trafegopago.com.br/',
-    foto: { src: img('painel-trafego.webp'), fechada: '59% 54%', aberta: '50% 52%' },
+    foto: { src: img('painel-trafego.webp'), fechada: '59% 54%', aberta: '52%' },
     logo: { claro: '/images/logo-trafego.svg', escuro: img('logo-trafego-escuro.svg'), w: 195, h: 26 },
   },
   {
@@ -36,7 +36,7 @@ export const SOLUCOES = [
     itens: ['Mercado Livre', 'Shopee', 'Shein', 'TEMU'],
     acao: 'Conhecer a W3 Marketplace',
     href: '/marketplace',
-    foto: { src: img('painel-marketplace.webp'), fechada: '55% 47%', aberta: '50% 36%' },
+    foto: { src: img('painel-marketplace.webp'), fechada: '55% 47%', aberta: '36%' },
     logo: { claro: '/images/logo-marketplace.svg', escuro: img('logo-marketplace-escuro.svg'), w: 195, h: 23 },
   },
   {
@@ -48,7 +48,7 @@ export const SOLUCOES = [
     itens: ['Lojas Shopify', 'Sites e landing pages', 'Plataformas sob medida'],
     acao: 'Conhecer a W3bsite',
     href: 'https://www.w3bsite.com.br/',
-    foto: { src: img('painel-w3bsite.webp'), fechada: '43% 49%', aberta: '50% 42%' },
+    foto: { src: img('painel-w3bsite.webp'), fechada: '43% 49%', aberta: '42%' },
     logo: { claro: img('logo-w3bsite-claro.webp'), escuro: img('logo-w3bsite-escuro.webp'), w: 480, h: 87 },
   },
   {
@@ -60,7 +60,7 @@ export const SOLUCOES = [
     itens: ['Analista de Ads', 'Analista de Loja', 'Catalogador', 'Anunciante', 'Atendente'],
     acao: 'Conhecer o W3bots',
     href: 'https://w3bots-landing-ten.vercel.app/',
-    foto: { src: img('painel-w3bots.webp'), fechada: '43% 47%', aberta: '50% 48%' },
+    foto: { src: img('painel-w3bots.webp'), fechada: '43% 47%', aberta: '48%' },
     logo: { claro: img('logo-w3bots-claro.webp'), escuro: img('logo-w3bots-escuro.webp'), w: 256, h: 56 },
   },
 ]

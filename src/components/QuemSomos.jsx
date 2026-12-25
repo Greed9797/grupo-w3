@@ -19,9 +19,9 @@ export default function QuemSomos() {
         </div>
 
         {/* A ordem no desktop segue para onde cada um olha; no celular, os fundadores vêm primeiro. */}
-        <ul className="flex flex-col-reverse gap-3 lg:grid lg:grid-cols-3 lg:gap-0">
+        <ul className="flex flex-col-reverse gap-3 lg:flex-row lg:justify-center lg:gap-8">
           {LIDERANCA.map(({ nome, cargo, foto }) => (
-            <li key={nome} className="flex items-center gap-5 overflow-hidden rounded-[28px] bg-noite-alta pr-5 lg:flex-col lg:gap-0 lg:rounded-none lg:bg-transparent lg:pr-0 lg:text-center">
+            <li key={nome} className="flex items-center gap-5 overflow-hidden rounded-[28px] bg-noite-alta pr-5 lg:w-[300px] lg:flex-col lg:gap-0 lg:rounded-none lg:bg-transparent lg:pr-0 lg:text-center">
               <img
                 src={`/images/home/${foto}.webp`}
                 alt=""
@@ -29,7 +29,7 @@ export default function QuemSomos() {
                 height="665"
                 loading="lazy"
                 decoding="async"
-                className="h-[168px] w-[140px] shrink-0 object-cover object-top lg:h-auto lg:w-full lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent),linear-gradient(#000_62%,transparent)]"
+                className="h-[168px] w-[140px] shrink-0 object-cover object-top lg:h-80 lg:w-64 lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent),linear-gradient(#000_62%,transparent)]"
               />
               <div className="lg:-mt-6">
                 <h3 className="titulo-pp lg:text-[28px] lg:leading-[1.18]">{nome}</h3>

@@ -159,7 +159,7 @@ body {
 }
 
 .painel[data-aberta] .painel__foto {
-  object-position: var(--aberta);
+  object-position: 50% var(--aberta);
 }
 
 .painel[data-aberta]::after {
@@ -259,9 +259,16 @@ body {
     background: linear-gradient(rgb(11 8 7 / 0.25), rgb(11 8 7 / 0.05) 30%, rgb(11 8 7 / 0.4) 62%, rgb(11 8 7 / 0.92) 84%, rgb(11 8 7 / 0.96));
   }
 
-  .painel[data-aberta] .painel__foto,
+  /* A foto mantém o tamanho e só sobe; 0.390625 = (640px - 390px) / 640px, a sobra acima do texto */
+  .painel[data-aberta] .painel__foto {
+    height: 100%;
+    transform: translateY(calc(var(--aberta) * -0.390625));
+  }
+
   .painel[data-aberta]::after {
-    height: 390px;
+    height: 100%;
+    background: linear-gradient(rgb(11 8 7 / 0.25), rgb(11 8 7 / 0.05) 30%, rgb(11 8 7 / 0.4) 62%, rgb(11 8 7 / 0.92) 84%, rgb(11 8 7 / 0.96));
+    opacity: 0;
   }
 
   .painel__abrir {
@@ -275,6 +282,7 @@ body {
     display: block;
     width: calc((100cqw - 64px) * 480 / 1216);
     height: 100%;
+    background: linear-gradient(rgb(11 8 7 / 0.45), rgb(11 8 7 / 0) 110px 220px, rgb(11 8 7 / 0.86) 370px, #0B0807 470px);
   }
 
   @media (hover: hover) {
@@ -304,11 +312,21 @@ body {
     }
 
     .painel__foto {
-      transition: height 0.35s ease-out;
+      transition: object-position 0.35s ease-out, transform 0.35s ease-out;
     }
 
-    .painel__conteudo {
-      transition: opacity 0.2s ease-out;
+    .painel::after {
+      transition: opacity 0.35s ease-out;
+    }
+
+    /* Um texto sai antes de o outro entrar */
+    .painel__conteudo,
+    .painel[data-aberta] .painel__abrir {
+      transition: opacity 0.12s ease-out;
+    }
+
+    .painel__abrir {
+      transition: opacity 0.2s ease-out 0.12s;
     }
   }
 }
