@@ -7,23 +7,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        orange: {
-          500: '#F55900',
-        },
-        dark: {
-          900: '#000000',
-          800: '#0D0D0D',
-          700: '#141414',
-        },
-        gray: {
-          400: '#939393',
-          300: '#C3C3CA',
-          200: '#F2F2F2',
-        }
+        laranja: { DEFAULT: '#F55900', hover: '#FF6E1A' },
+        noite: { DEFAULT: '#0B0807', alta: '#1B1614' },
+        claro: { DEFAULT: '#F4F4F5', suave: '#C4BCB7' },
+        tinta: { DEFAULT: '#14100E', suave: '#57514D' },
+        linha: { escuro: '#3A322E', claro: '#D9D8DA' },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-      }
+        sans: ['"Host Grotesk"', 'system-ui', 'sans-serif'],
+      },
     },
   },
   plugins: [],

@@ -1,47 +1,52 @@
+import SemQuebra from './SemQuebra'
+
+const LIDERANCA = [
+  { nome: 'Gabriel Goedert', cargo: 'Head da Agência de Marketplace', foto: 'gabriel' },
+  { nome: 'Leonardo Ames', cargo: 'Fundador e CEO do Grupo W3', foto: 'leonardo' },
+  { nome: 'Gustavo Hofmann', cargo: 'Fundador e CMO do Grupo W3', foto: 'gustavo' },
+]
+
 export default function QuemSomos() {
   return (
-    <section id="quem-somos" className="bg-black py-12 md:py-16">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex justify-center">
-        <div
-          className="relative w-full max-w-[858px] rounded-[12px] border border-[#262626] overflow-hidden odm-about"
-          style={{ background: 'rgba(255,255,255,0.10)' }}
-        >
-          {/* Régua laranja: escondida pelo motion.css, que a devolve como
-              marcador do próprio título, alinhada ao texto. */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[134px] h-[5px] bg-[#F55900] odm-about__rule" />
+    <section id="quem-somos" className="bg-noite py-[72px] lg:pb-20 lg:pt-32">
+      <div className="caixa flex flex-col gap-9 lg:gap-16">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <h2 className="titulo-g max-w-[736px]">Não somos uma empresa de promessa. Somos uma estrutura operacional.</h2>
+          <div className="texto flex max-w-[480px] flex-col gap-4 text-claro-suave">
+            <p><SemQuebra>O grupo nasceu em 2024, em Blumenau – SC, com um objetivo claro: ser o maior ecossistema de e-commerce do Brasil.</SemQuebra></p>
+            <p>Atendemos marcas do país inteiro que desejam escalar com margem, previsibilidade e profissionalização.</p>
+          </div>
+        </div>
 
-          <div className="flex flex-col md:flex-row p-6 md:p-10 gap-6 md:gap-8 odm-about__body">
-            {/* Image */}
-            <div className="md:w-[387px] flex-shrink-0 odm-about__media">
+        {/* A ordem no desktop segue para onde cada um olha; no celular, os fundadores vêm primeiro. */}
+        <ul className="flex flex-col-reverse gap-3 lg:grid lg:grid-cols-3 lg:gap-0">
+          {LIDERANCA.map(({ nome, cargo, foto }) => (
+            <li key={nome} className="flex items-center gap-5 overflow-hidden rounded-[28px] bg-noite-alta pr-5 lg:flex-col lg:gap-0 lg:rounded-none lg:bg-transparent lg:pr-0 lg:text-center">
               <img
-                src="/images/quem-somos.webp"
-                srcSet="/images/quem-somos-322.webp 322w, /images/quem-somos.webp 387w"
-                sizes="(max-width: 767px) calc(100vw - 68px), 387px"
-                alt="Grupo W3"
-                width="387"
-                height="387"
+                src={`/images/home/${foto}.webp`}
+                alt=""
+                width="532"
+                height="665"
                 loading="lazy"
                 decoding="async"
-                className="w-full md:h-[387px] object-cover rounded-[6px]"
+                className="h-[168px] w-[140px] shrink-0 object-cover object-top lg:h-auto lg:w-full lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent),linear-gradient(#000_62%,transparent)]"
               />
-            </div>
+              <div className="lg:-mt-6">
+                <h3 className="titulo-pp lg:text-[28px] lg:leading-[1.18]">{nome}</h3>
+                <p className="mt-1 text-[15px] leading-normal text-claro-suave lg:text-[17px]">{cargo}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-            {/* Text */}
-            <div className="flex flex-col justify-center odm-about__text">
-              <h2 className="text-[30px] md:text-[35px] font-semibold text-white leading-[1.3] mb-5 md:mb-6 odm-about__title">
-                Quem somos
-              </h2>
-              <p className="text-[#939393] text-[15px] leading-[1.3] odm-about__lead">
-                O Ecossistema W3 é um grupo empresarial especializado em aceleração e estruturação de e-commerces.
-              </p>
-              <p className="text-[#939393] text-[15px] leading-[1.3] mt-4">
-                Não somos uma empresa de promessa, somos uma estrutura operacional de resultado e performance. Fundado em 2024, com base estratégica em Blumenau – SC, o grupo nasceu com um objetivo claro: Ser o maior ecossistema de e-commerce do Brasil.
-              </p>
-              <p className="text-[#939393] text-[15px] leading-[1.3] mt-4">
-                Atuamos nacionalmente, atendendo marcas que desejam escalar com margem, previsibilidade e profissionalização.
-              </p>
-            </div>
+        <div className="flex flex-col gap-[18px] rounded-[28px] bg-noite-alta px-6 pb-7 pt-6 lg:flex-row lg:items-center lg:gap-10 lg:rounded-full lg:py-8 lg:pl-8 lg:pr-12">
+          <div className="flex shrink-0">
+            {[1, 2, 3, 4].map((n) => (
+              <img key={n} src={`/images/home/equipe-${n}.webp`} alt="" width="192" height="192" loading="lazy" decoding="async" className="size-[72px] rounded-full ring-[5px] ring-noite-alta [&+&]:-ml-[15px] lg:size-24 lg:[&+&]:-ml-5" />
+            ))}
           </div>
+          <h3 className="titulo-pp text-balance lg:w-[240px] lg:shrink-0">Mais de 30 profissionais em Blumenau</h3>
+          <p className="texto text-claro-suave max-lg:-mt-2.5">Comercial, entrega, marketing, operação estratégica e liderança no mesmo endereço. Aqui, a estratégia nasce da operação diária.</p>
         </div>
       </div>
     </section>

@@ -1,115 +1,41 @@
-/* Ícones refeitos: os antigos vazavam do viewBox (maleta com width 22 em 24),
-   deixavam traço órfão (capelo) ou repetiam o mesmo desenho em seções
-   diferentes. Todos com 2px de margem do viewBox e ponta arredondada. */
-const iconProps = {
-  width: 26,
-  height: 26,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: '#F55900',
-  strokeWidth: 1.6,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-}
+import SemQuebra from './SemQuebra'
 
-const pillars = [
-  {
-    title: 'Gerar Previsibilidade',
-    description: 'Dados e métricas que eliminam achismos e trazem clareza para o crescimento.',
-    icon: (
-      <svg {...iconProps}>
-        <polyline points="3 16.5 9 10.5 13 14.5 21 6.5"/>
-        <polyline points="15 6.5 21 6.5 21 12.5"/>
-      </svg>
-    )
-  },
-  {
-    title: 'Gerar Margem',
-    description: 'Otimização financeira para que cada venda contribua com lucro real.',
-    icon: (
-      <svg {...iconProps}>
-        <circle cx="12" cy="12" r="9"/>
-        <line x1="8.5" y1="15.5" x2="15.5" y2="8.5"/>
-        <circle cx="9" cy="9" r="1.4"/>
-        <circle cx="15" cy="15" r="1.4"/>
-      </svg>
-    )
-  },
-  {
-    title: 'Gerar Liberdade Estratégica',
-    description: 'Autonomia para tomar decisões com base em estrutura sólida.',
-    icon: (
-      <svg {...iconProps}>
-        <circle cx="12" cy="12" r="9"/>
-        <polygon points="15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6"/>
-      </svg>
-    )
-  },
-  {
-    title: 'Estruturar Negócios Reais',
-    description: 'Processos, times e sistemas que sustentam a operação a longo prazo.',
-    icon: (
-      <svg {...iconProps}>
-        <rect x="3" y="8" width="18" height="12" rx="2"/>
-        <path d="M8.5 8V6.2A2.2 2.2 0 0 1 10.7 4h2.6a2.2 2.2 0 0 1 2.2 2.2V8"/>
-        <line x1="3" y1="13" x2="21" y2="13"/>
-      </svg>
-    )
-  },
-  {
-    title: 'Profissionalizar Operações',
-    description: 'Elevar o nível de gestão e execução do seu e-commerce.',
-    icon: (
-      <svg {...iconProps}>
-        <path d="M12 4 3 8.8l9 4.8 9-4.8-9-4.8Z"/>
-        <path d="M6.5 11.2V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.8"/>
-      </svg>
-    )
-  },
+// x: ponto do arco vertical (celular); y: ponto do arco horizontal (desktop).
+// curva: x de controle do trecho que liga este ponto ao próximo.
+const PONTOS = [
+  { titulo: 'Gerar previsibilidade', texto: 'Dados e métricas que eliminam achismos e trazem clareza para o crescimento.', x: 39, y: 97, curva: 22.5 },
+  { titulo: 'Gerar margem', texto: 'Otimização financeira para que cada venda contribua com lucro real.', x: 15, y: 24, curva: 9 },
+  { titulo: 'Gerar liberdade estratégica', texto: 'Autonomia para tomar decisões com base em estrutura sólida.', x: 9, y: 0, curva: 9 },
+  { titulo: 'Estruturar negócios reais', texto: 'Processos, times e sistemas que sustentam a operação a longo prazo.', x: 15, y: 24, curva: 22.5 },
+  { titulo: 'Profissionalizar operações', texto: 'Elevar o nível de gestão e execução do seu e-commerce.', x: 39, y: 97 },
 ]
 
 export default function Proposito() {
   return (
-    <section className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="text-center mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">nosso propósito</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-4">
-            Transformar vidas através do e-commerce.
-          </h2>
-          <p className="text-white text-[15px] md:text-[20px] font-normal">Não apenas aumentar faturamento. Transformar significa:</p>
-        </div>
+    <section id="proposito" className="bg-noite py-[72px] lg:pb-20 lg:pt-32">
+      <div className="caixa">
+        <h2 className="titulo-g max-w-[820px] xl:mx-auto xl:text-center"><SemQuebra>Transformar vidas através do e-commerce</SemQuebra></h2>
 
-        {/* Cards — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {pillars.slice(0, 3).map((pillar, index) => (
-            <PillarCard key={index} pillar={pillar} />
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:justify-center gap-4">
-          {pillars.slice(3, 5).map((pillar, index) => (
-            <div key={index} className="lg:w-[calc((100%-2*16px)/3)]">
-              <PillarCard pillar={pillar} />
-            </div>
-          ))}
+        <div className="relative mt-10 xl:mt-[72px]">
+          <svg viewBox="0 0 1024 97" preserveAspectRatio="none" fill="none" stroke="#C4BCB7" strokeWidth="1.5" aria-hidden="true" className="absolute left-[10%] top-[9px] hidden h-[97px] w-4/5 overflow-visible xl:block">
+            <path d="M0 97Q512-97 1024 97" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <ol className="relative xl:grid xl:grid-cols-5">
+            {PONTOS.map(({ titulo, texto, x, y, curva }, i) => (
+              <li key={titulo} style={{ '--x': `${x}px`, '--y': `${y}px` }} className="relative pb-8 pl-[72px] last:pb-0 xl:px-4 xl:pb-0 xl:pt-[calc(var(--y)+43px)] xl:text-center">
+                {curva && (
+                  <svg viewBox="0 0 40 100" preserveAspectRatio="none" fill="none" stroke="#C4BCB7" strokeWidth="1.5" aria-hidden="true" className="absolute left-0 top-3.5 h-full w-10 xl:hidden">
+                    <path d={`M${x} 0Q${curva} 50 ${PONTOS[i + 1].x} 100`} vectorEffect="non-scaling-stroke" />
+                  </svg>
+                )}
+                <span className="absolute left-[var(--x)] top-3.5 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-laranja xl:left-1/2 xl:top-[calc(var(--y)+9px)] xl:size-[18px]" />
+                <h3 className="titulo-pp text-balance">{titulo}</h3>
+                <p className="texto mt-1.5 text-claro-suave"><SemQuebra>{texto}</SemQuebra></p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
-  )
-}
-
-function PillarCard({ pillar }) {
-  return (
-    <div className="bg-[#0D0D0D] border border-[#262626] rounded-[11px] p-6 h-full odm-pillar">
-      {/* Sem a caixa 48×48 marrom (rgb(36,20,12)) — cor fora da paleta e
-          assinatura do feature-grid genérico. O ícone fica solto e maior. */}
-      <div className="odm-pillar__icon mb-4">
-        {pillar.icon}
-      </div>
-      <h3 className="text-white text-[19px] font-semibold mb-3 leading-tight">{pillar.title}</h3>
-      <p className="text-[#939393] text-[13.4px] leading-[1.3]">{pillar.description}</p>
-    </div>
   )
 }

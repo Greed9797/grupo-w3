@@ -1,217 +1,89 @@
-const CheckIcon = () => (
-  <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
-    <polyline points="1,5 5,9 13,1" stroke="#F55900" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-)
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
+import Botao from './Botao'
+import SemQuebra from './SemQuebra'
+import { SOLUCOES } from '../dados'
 
-const ArrowIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-    <line x1="7" y1="17" x2="17" y2="7"/>
-    <polyline points="7 7 17 7 17 17"/>
-  </svg>
-)
+const ladoALado = () => window.matchMedia('(min-width: 1280px)').matches
 
-const BrainIcon = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-    <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-    <path d="M17.6 6.5a3 3 0 0 0 .4-1.375"/>
-    <path d="M6 6.5a3 3 0 0 1-.4-1.375"/>
-    <path d="M3.48 10.9a4 4 0 0 1 .585-.4"/>
-    <path d="M19.94 10.5a4 4 0 0 1 .585.4"/>
-    <path d="M6 18a4 4 0 0 1-1.967-.516"/>
-    <path d="M19.967 17.484A4 4 0 0 1 18 18"/>
-  </svg>
-)
+function Painel({ solucao, aberta, abrir }) {
+  const { id, nome, area, titulo, texto, itens, acao, href, foto, logo } = solucao
 
-const TrendingUpIcon = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-    <polyline points="16 7 22 7 22 13"/>
-  </svg>
-)
-
-const ShoppingBagIcon = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-    <line x1="3" y1="6" x2="21" y2="6"/>
-    <path d="M16 10a4 4 0 0 1-8 0"/>
-  </svg>
-)
-
-const DollarIcon = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="12" y1="1" x2="12" y2="23"/>
-    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-  </svg>
-)
-
-const DashboardIcon = () => (
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="7" height="9" x="3" y="3" rx="1"/>
-    <rect width="7" height="5" x="14" y="3" rx="1"/>
-    <rect width="7" height="9" x="14" y="12" rx="1"/>
-    <rect width="7" height="5" x="3" y="16" rx="1"/>
-  </svg>
-)
-
-const services = [
-  {
-    icon: <BrainIcon />,
-    logo: '/images/logo-mentoria.svg',
-    logoW: 234,
-    logoH: 24,
-    title: 'Mentoria AMES',
-    description: 'Estruturação estratégica para donos de E-commerce que já faturam e querem escalar com margem, com o Método utilizado pra sair do zero ao 3º maior ecommerce de moda infantil do Brasil, focando em 3 pilares:',
-    bullets: [
-      { bold: 'Resultado:', rest: ' mais vendas' },
-      { bold: 'Eficiência:', rest: ' mais lucro' },
-      { bold: 'Continuidade:', rest: ' recompra e ainda mais lucro' },
-    ],
-    cta: 'Conhecer a Mentoria AMES',
-  },
-  {
-    icon: <TrendingUpIcon />,
-    logo: '/images/logo-trafego.svg',
-    logoW: 180,
-    logoH: 24,
-    title: 'W3 Tráfego Pago',
-    description: 'Gestão estratégica de mídia, que vai além de "apertar botões" e analisa sua venda ponta a ponta, com foco em:',
-    bullets: [
-      { rest: 'Custo de mídia controlado' },
-      { rest: 'Escala sustentável' },
-      { rest: 'Estrutura de funil' },
-      { rest: 'ROAS consistente' },
-      { rest: 'Otimizações de conversão' },
-    ],
-    cta: 'Conhecer a W3 Tráfego Pago',
-  },
-  {
-    icon: <ShoppingBagIcon />,
-    logo: '/images/logo-marketplace.svg',
-    logoW: 203,
-    logoH: 24,
-    title: 'W3 Marketplace',
-    description: 'Mesmo com produto e estratégia, pode faltar braço na sua operação, e foi com essa necessidade que estruturamos a W3 Gestão de Marketplaces. Nosso time de especialista estrutura anúncios e campanhas nos principais marketplaces do Brasil, incluindo:',
-    bullets: [
-      { rest: 'Mercado Livre' },
-      { rest: 'Shopee' },
-      { rest: 'Shein' },
-      { rest: 'TEMU' },
-    ],
-    cta: 'Conhecer a W3 Marketplace',
-  },
-  {
-    icon: <DollarIcon />,
-    logo: '/images/logo-pagamentos.svg',
-    logoW: 186,
-    logoH: 24,
-    title: 'W3 Pagamentos',
-    description: 'Nascida de uma parceria estratégica com Appmax, a W3 pagamentos é a solução com maior performance de aprovação de pedidos para ecommerce do brasil. Na w3 pagamentos você garante:',
-    bullets: [
-      { rest: 'A mais alta taxa de aprovação do mercado' },
-      { rest: 'Estrutura de checkout transparente otimizada' },
-      { rest: 'Recuperação de carrinho com IA' },
-    ],
-    cta: 'Conhecer a W3 Pagamentos',
-  },
-  {
-    icon: <DashboardIcon />,
-    logo: '/images/logo-labs.webp',
-    logoW: 113,
-    logoH: 24,
-    title: 'W3 Labs',
-    description: 'Tecnologia própria com lançamento previsto para o primeiro trimestre de 2026. Toda a inteligência do ecossistema a um clique de distância.',
-    bullets: [
-      { rest: 'Dashboard de gestão' },
-      { rest: 'CRM de influenciadoras' },
-      { rest: 'Calculadora de margem' },
-      { rest: 'IA integrada' },
-      { rest: 'Implementação do método W3 pra escalar suas vendas' },
-    ],
-    cta: 'Conhecer o W3 Labs',
-  },
-]
-
-export default function Solucoes() {
-  const firstRow = services.slice(0, 3)
-  const secondRow = services.slice(3, 5)
+  // Na sanfona, o painel de cima fecha e levaria o tocado para fora da tela.
+  const abrirNoClique = (e) => {
+    const painel = e.currentTarget.parentElement
+    const topo = painel.getBoundingClientRect().top
+    flushSync(abrir)
+    if (ladoALado()) return
+    window.scrollBy({ top: painel.getBoundingClientRect().top - topo, behavior: 'instant' })
+    painel.scrollIntoView()
+  }
 
   return (
-    <section id="solucoes" className="bg-black py-12 md:py-20 border-t border-[#242424]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        {/* Header */}
-        <div className="text-center mb-10 md:mb-12">
-          <p className="text-[#F55900] text-[12px] font-medium uppercase tracking-widest mb-4">Nossas Soluções</p>
-          <h2 className="text-[30px] md:text-[35px] font-semibold text-white mb-4">Soluções do Ecossistema W3</h2>
-          <p className="text-[#939393] text-[15px] md:text-[20px] max-w-[577px] mx-auto leading-[1.3]">
-            Somos um modelo integrado por unidades estratégicas que garantem 100% do resultado do seu ecommerce
-          </p>
-        </div>
+    <li
+      id={id}
+      className="painel scroll-mt-[60px]"
+      data-aberta={aberta || undefined}
+      style={{ '--fechada': foto.fechada, '--aberta': foto.aberta }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse' && ladoALado()) abrir()
+      }}
+    >
+      <img src={foto.src} alt="" loading="lazy" decoding="async" className="painel__foto" />
 
-        {/* Row 1 — 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-          {firstRow.map((service, index) => (
-            <ServiceCard key={index} service={service} id={index === 0 ? 'mentoria-ames' : undefined} />
-          ))}
-        </div>
+      <button type="button" className="painel__abrir" aria-expanded={aberta} aria-disabled={aberta} aria-controls={`${id}-conteudo`} onClick={abrirNoClique}>
+        <span className="flex min-w-0 flex-col gap-2 xl:gap-3">
+          <img src={logo.claro} alt={nome} width={logo.w} height={logo.h} className="h-[18px] w-auto max-w-full object-contain object-left xl:h-auto xl:max-h-6 xl:w-[136px]" />
+          <span className="text-[15px] leading-normal xl:text-[17px]">{area}</span>
+        </span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-tinta">
+          <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11" /></svg>
+        </span>
+      </button>
 
-        {/* Row 2 — 1 col mobile, 2 col tablet, 2 centered desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-center gap-4">
-          {secondRow.map((service, index) => (
-            <div key={index} className="lg:w-[calc((100%-2*16px)/3)]">
-              <ServiceCard service={service} />
+      <div id={`${id}-conteudo`} className="painel__conteudo" inert={!aberta}>
+        <div className="min-h-0 overflow-hidden xl:h-full">
+          <div className="flex flex-col p-6 md:max-xl:w-[56%] md:max-xl:gap-10 xl:h-full xl:justify-between xl:p-8">
+            <img src={logo.claro} alt="" width={logo.w} height={logo.h} className="h-[22px] w-auto self-start" />
+            <div className="flex flex-col items-start gap-3.5 pt-[194px] md:max-xl:pt-0 xl:gap-4 xl:pt-0">
+              <h3 className="titulo-p text-balance"><SemQuebra>{titulo}</SemQuebra></h3>
+              <p className="texto text-claro-suave"><SemQuebra>{texto}</SemQuebra></p>
+              <ul className="flex flex-wrap gap-2">
+                {itens.map((item) => (
+                  <li key={item} className="rounded-full border border-claro-suave px-3.5 py-1.5 text-[15px] leading-normal">{item}</li>
+                ))}
+              </ul>
+              <Botao href={href} variante="claro" className="mt-2 max-md:w-full">{acao}</Botao>
             </div>
-          ))}
+          </div>
         </div>
       </div>
-    </section>
+    </li>
   )
 }
 
-function ServiceCard({ service, id }) {
+export default function Solucoes() {
+  const [aberta, setAberta] = useState(SOLUCOES[0].id)
+
   return (
-    <div id={id} className="relative bg-[#0D0D0D] border border-[#262626] rounded-[9px] p-6 flex flex-col h-full odm-sol">
-      {/* Brand logo */}
-      <div className="mb-4">
-        <img
-          src={service.logo}
-          alt={service.title}
-          width={service.logoW}
-          height={service.logoH}
-          loading="lazy"
-          decoding="async"
-          style={{ height: `${service.logoH}px`, width: 'auto' }}
-        />
+    <section id="solucoes" className="scroll-mt-12 bg-claro pb-[72px] text-tinta lg:scroll-mt-24 lg:pb-[120px]">
+      <div className="caixa">
+        <div className="mb-8 flex flex-col gap-4 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="titulo-g">Soluções do Ecossistema W3</h2>
+          <p className="texto-g max-w-[420px] text-tinta-suave">
+            <SemQuebra>Cada solução cuida de uma parte do seu e-commerce. </SemQuebra>
+            <span className="so-mouse">Passe o mouse para abrir.</span>
+            <span className="so-toque">Toque para abrir.</span>
+          </p>
+        </div>
+        <div className="paineis">
+          <ul className="flex flex-col gap-3 xl:flex-row xl:gap-4">
+            {SOLUCOES.map((s) => (
+              <Painel key={s.id} solucao={s} aberta={aberta === s.id} abrir={() => setAberta(s.id)} />
+            ))}
+          </ul>
+        </div>
       </div>
-
-      {/* Description */}
-      <p className="text-[#939393] text-[12px] leading-[1.3] mb-4">{service.description}</p>
-
-      {/* Bullets */}
-      <ul className="space-y-[10px] mb-5 flex-1">
-        {service.bullets.map((bullet, i) => (
-          <li key={i} className="text-[#939393] text-[12px] flex items-start gap-2" style={{ lineHeight: 1.5 }}>
-            <span className="flex-shrink-0"><CheckIcon /></span>
-            <span>
-              {bullet.bold && <span className="text-white font-semibold">{bullet.bold}</span>}
-              {bullet.rest}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* CTA — link de texto, não botão sólido: cinco barras laranja idênticas
-          na mesma tela impedem qualquer uma de ser a ação principal. O botão
-          sólido volta a ser exclusivo do "Fale conosco". Estilo em motion.css. */}
-      <a
-        href="https://api.whatsapp.com/send/?phone=5568992523482&text&type=phone_number&app_absent=0"
-        className="odm-sol-cta flex items-center gap-2 font-bold uppercase tracking-wide mt-auto"
-      >
-        {service.cta}
-        <ArrowIcon />
-      </a>
-    </div>
+    </section>
   )
 }

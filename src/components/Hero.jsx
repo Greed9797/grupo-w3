@@ -1,109 +1,60 @@
+import Botao from './Botao'
+import SemQuebra from './SemQuebra'
+import { WHATSAPP } from '../dados'
+
+const FATOS = [
+  ['+30', 'profissionais na equipe'],
+  ['5', 'soluções integradas'],
+  ['2024', 'ano de fundação do grupo'],
+  ['Blumenau – SC', 'sede física, operação nacional'],
+]
+
 export default function Hero() {
   return (
-    <section
-      className="relative flex flex-col items-center justify-center overflow-hidden"
-      style={{ minHeight: '100vh', paddingTop: '75px', background: '#000' }}
-    >
-      {/* Background image with orange color blend */}
-      <div
-        className="absolute"
-        style={{
-          top: 0, left: 0, right: 0, bottom: 0,
-          backgroundImage: `linear-gradient(rgb(245,89,0), rgb(245,89,0)), url('/images/hero-bg.webp')`,
-          backgroundBlendMode: 'color, normal',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 8px',
-          backgroundColor: '#000',
-        }}
-      />
+    <section className="relative flex flex-col overflow-hidden bg-noite lg:min-h-[clamp(720px,100svh,960px)] lg:justify-end">
+      <div className="absolute inset-x-0 top-16 mx-auto max-w-[1920px] lg:top-14">
+        <img
+          src="/images/home/hero-socios.webp"
+          srcSet="/images/home/hero-socios-960.webp 960w, /images/home/hero-socios.webp 1600w"
+          sizes="(max-width: 1023px) 145vw, 100vw"
+          alt="Gustavo Hofmann, Leonardo Ames e Gabriel Goedert, do Grupo W3"
+          width="1600"
+          height="901"
+          fetchPriority="high"
+          className="aspect-[390/314] w-full object-cover min-[1920px]:[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:aspect-[1600/901]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(rgb(11_8_7/.9),rgb(11_8_7/0)_14%_55%,rgb(11_8_7/.95)_92%,#0B0807)] lg:hidden" />
+      </div>
+      <div className="absolute inset-x-0 top-0 hidden h-[230px] bg-[linear-gradient(#0B0807,rgb(11_8_7/.96)_25%,transparent)] lg:block" />
+      <div className="absolute inset-x-0 bottom-0 hidden h-[640px] bg-[linear-gradient(transparent,rgb(11_8_7/.72)_30%,rgb(11_8_7/.95)_50%,#0B0807_75%)] lg:block" />
 
-      {/* Gradient fade to black at bottom */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(70% 55% at 50% 52%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 60%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,1) 100%)',
-        }}
-      />
-
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)',
-          backgroundSize: '107px 107px',
-        }}
-      />
-
-      {/* Content */}
-      <div
-        className="relative z-10 flex flex-col items-center text-center px-6 md:px-10 w-full mx-auto"
-        style={{ maxWidth: '940px', paddingTop: '20px', paddingBottom: '20px' }}
-      >
-        {/* E‑commerces com hífen não separável (U+2011): a 55px o navegador
-            partia justamente a palavra que carrega o acento laranja. */}
-        <h1
-          className="text-white leading-[1.15] mb-5 odm-hero__title"
-          style={{ fontSize: 'clamp(40px, 5.5vw, 55px)', fontWeight: 700 }}
-        >
-          Grupo W3: O Ecossistema que mais transforma{' '}
-          <span style={{ color: '#F55900' }}>E‑commerces</span> no Brasil
+      <div className="caixa relative flex flex-col gap-5 pb-10 pt-[calc(64px+63.6vw)] lg:gap-8 lg:pb-12 lg:pt-[260px]">
+        <h1 className="titulo-xg">
+          Grupo W3: O Ecossistema que mais <br className="hidden lg:inline" />
+          transforma <SemQuebra>E-commerces</SemQuebra> no Brasil
         </h1>
 
-        <p
-          className="text-white leading-[1.4] mb-4 odm-hero__sub"
-          style={{ fontSize: 'clamp(15px, 2vw, 20px)', fontWeight: 400 }}
-        >
-          Transformamos vidas através do e-commerce, combinando estratégia,
-          execução e tecnologia dentro de um sistema integrado.
-        </p>
-
-        {/* Info badges — stacked on mobile, row on desktop */}
-        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 mb-4 odm-hero__proof">
-          <div
-            className="flex items-center gap-2 rounded-full px-4 py-2 self-center sm:self-auto"
-            style={{ background: 'rgba(13,13,13,0.85)', border: '1px solid rgba(38,38,38,0.9)', backdropFilter: 'blur(9px)', WebkitBackdropFilter: 'blur(9px)' }}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" strokeWidth="1.5">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#F55900"/>
-              <circle cx="12" cy="10" r="3" stroke="#F55900"/>
-            </svg>
-            <span style={{ color: '#fff', fontSize: 'clamp(12px, 1.2vw, 13px)' }}>Sede física em Blumenau – SC.</span>
-          </div>
-          <div
-            className="flex items-center gap-2 rounded-full px-4 py-2 self-center sm:self-auto"
-            style={{ background: 'rgba(13,13,13,0.85)', border: '1px solid rgba(38,38,38,0.9)', backdropFilter: 'blur(9px)', WebkitBackdropFilter: 'blur(9px)' }}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" strokeWidth="1.5">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#F55900"/>
-              <circle cx="9" cy="7" r="4" stroke="#F55900"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#F55900"/>
-            </svg>
-            <span style={{ color: '#fff', fontSize: 'clamp(12px, 1.2vw, 13px)' }}>Equipe com mais de 30 profissionais.</span>
-          </div>
-          <div
-            className="flex items-center gap-2 rounded-full px-4 py-2 self-center sm:self-auto"
-            style={{ background: 'rgba(13,13,13,0.85)', border: '1px solid rgba(38,38,38,0.9)', backdropFilter: 'blur(9px)', WebkitBackdropFilter: 'blur(9px)' }}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" strokeWidth="1.5">
-              <circle cx="12" cy="12" r="10" stroke="#F55900"/>
-              <line x1="2" y1="12" x2="22" y2="12" stroke="#F55900"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#F55900"/>
-            </svg>
-            <span style={{ color: '#fff', fontSize: 'clamp(12px, 1.2vw, 13px)' }}>Operação nacional.</span>
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <p className="texto-g max-w-[664px] text-claro-suave">
+            <SemQuebra>Transformamos vidas através do e-commerce, combinando estratégia, execução e tecnologia dentro de um sistema integrado.</SemQuebra>
+          </p>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:gap-4">
+            <Botao href={WHATSAPP}>Quero conhecer o Grupo W3</Botao>
+            <Botao href="#solucoes" variante="contorno">Ver as soluções</Botao>
           </div>
         </div>
 
-        <a
-          href="#mentoria-ames"
-          className="flex items-center justify-center mt-2 animate-bounce"
-          aria-label="Conhecer nossos serviços"
-        >
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 5v14M5 12l7 7 7-7"/>
-          </svg>
-        </a>
+        <dl className="mt-3 lg:mt-0 lg:grid lg:grid-cols-4">
+          {FATOS.map(([valor, rotulo], i) => (
+            <div
+              key={valor}
+              className={`relative grid grid-cols-[200px_1fr] items-center gap-3 border-t border-linha-escuro py-4 lg:flex lg:flex-col-reverse lg:items-start lg:justify-end lg:gap-1 lg:border-0 lg:py-0 ${i ? 'lg:pl-8 lg:before:absolute lg:before:inset-y-0 lg:before:left-0 lg:before:w-px lg:before:bg-[linear-gradient(transparent,#F55900,transparent)]' : ''}`}
+            >
+              <dt className="order-2 text-[15px] leading-normal text-claro-suave lg:order-none lg:text-[17px]">{rotulo}</dt>
+              <dd className="titulo-p whitespace-nowrap xl:text-[40px] xl:leading-[1.1] xl:tracking-[-0.025em]">{valor}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

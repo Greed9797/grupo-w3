@@ -2,18 +2,313 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+html {
+  scroll-padding-top: 32px;
 }
 
-html {
-  scroll-behavior: smooth;
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #000000;
-  color: #ffffff;
+  @apply bg-noite font-sans text-white antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #0B0807;
+}
+
+@layer components {
+  .caixa {
+    @apply mx-auto w-full max-w-[1440px] px-4 md:px-10 xl:px-20;
+  }
+
+  .titulo-xg {
+    @apply text-balance text-[42px] font-medium leading-[1.04] tracking-[-0.03em] lg:text-[clamp(50px,5.25vw,76px)] lg:leading-none lg:tracking-[-0.035em];
+  }
+
+  .titulo-g {
+    @apply text-balance text-[34px] font-medium leading-[1.1] tracking-[-0.025em] lg:text-[clamp(42px,3.9vw,56px)] lg:leading-[1.06] lg:tracking-[-0.03em];
+  }
+
+  .titulo-m {
+    @apply text-[28px] font-medium leading-[1.15] tracking-[-0.02em] xl:text-[40px] xl:leading-[1.1] xl:tracking-[-0.025em];
+  }
+
+  .titulo-p {
+    @apply text-[28px] font-medium leading-[1.18] tracking-[-0.018em];
+  }
+
+  .titulo-pp {
+    @apply text-[22px] font-medium leading-tight tracking-[-0.01em];
+  }
+
+  .texto {
+    @apply text-pretty text-[17px] leading-[1.52];
+  }
+
+  .texto-g {
+    @apply text-pretty text-[17px] leading-[1.52] lg:text-[20px] lg:leading-[1.48];
+  }
+}
+
+/* Menu do celular */
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: hidden auto;
+  background: #0B0807;
+  color: #fff;
+}
+
+.menu__anel {
+  position: absolute;
+  left: 100%;
+  bottom: 144px;
+  border: 1.5px solid #3A322E;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/* Diagrama do ecossistema: --u é 1px do desenho, na largura que a coluna tiver */
+.diagrama {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.diagrama__area {
+  --u: calc(100cqw / 358);
+  --cy: 222;
+  position: relative;
+  height: calc(400 * var(--u));
+}
+
+.diagrama__area > * {
+  position: absolute;
+  left: calc(50% + var(--x, 0) * var(--u));
+  top: calc((var(--cy) + var(--y, 0)) * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h, var(--w)) * var(--u));
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+
+.diagrama__empresa {
+  --w: 148;
+  --h: 55;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(20 16 14 / 0.1);
+}
+
+.diagrama__empresa img {
+  width: 72%;
+  height: 40%;
+  object-fit: contain;
+}
+
+.diagrama__ponto {
+  display: none !important;
+}
+
+/* Soluções: sanfona até 1279px, painéis lado a lado a partir de 1280px */
+.painel {
+  position: relative;
+  min-height: 104px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0B0807;
+  color: #fff;
+}
+
+.painel:has(.painel__abrir:focus-visible) {
+  outline: 3px solid #14100E;
+  outline-offset: 3px;
+}
+
+.painel__foto,
+.painel::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 190px;
+  height: 104px;
+}
+
+.painel__foto {
+  object-fit: cover;
+  object-position: var(--fechada);
+}
+
+.painel::after {
+  content: '';
+  background: linear-gradient(90deg, #0B0807, rgb(11 8 7 / 0.35) 45%);
+}
+
+.painel[data-aberta] .painel__foto,
+.painel[data-aberta]::after {
+  width: 100%;
+  height: 280px;
+}
+
+.painel[data-aberta] .painel__foto {
+  object-position: var(--aberta);
+}
+
+.painel[data-aberta]::after {
+  background: linear-gradient(rgb(11 8 7 / 0.45), rgb(11 8 7 / 0) 28% 60%, rgb(11 8 7 / 0.88) 90%, #0B0807);
+}
+
+.painel__abrir {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 0 24px;
+  text-align: left;
+  outline: none;
+  box-shadow: none;
+}
+
+.painel[data-aberta] .painel__abrir {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.painel__conteudo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.painel[data-aberta] .painel__conteudo {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .painel[data-aberta] .painel__foto,
+  .painel[data-aberta]::after {
+    width: 52%;
+    height: 100%;
+  }
+
+  .painel[data-aberta]::after {
+    background: linear-gradient(90deg, #0B0807, rgb(11 8 7 / 0) 45%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .diagrama {
+    max-width: 720px;
+  }
+
+  .diagrama__area {
+    --u: calc(100cqw / 720);
+    --cy: 350;
+    height: calc(680 * var(--u));
+  }
+
+  .diagrama__empresa {
+    --w: 216;
+    --h: 80;
+  }
+
+  .diagrama__ponto {
+    display: block !important;
+  }
+}
+
+.so-mouse {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .paineis {
+    container-type: inline-size;
+  }
+
+  .painel {
+    flex: 184 1 0;
+    height: 640px;
+    border-radius: 36px;
+  }
+
+  .painel[data-aberta] {
+    flex-grow: 480;
+  }
+
+  .painel__foto,
+  .painel::after {
+    width: 100%;
+    height: 100%;
+  }
+
+  .painel::after {
+    background: linear-gradient(rgb(11 8 7 / 0.25), rgb(11 8 7 / 0.05) 30%, rgb(11 8 7 / 0.4) 62%, rgb(11 8 7 / 0.92) 84%, rgb(11 8 7 / 0.96));
+  }
+
+  .painel[data-aberta] .painel__foto,
+  .painel[data-aberta]::after {
+    height: 390px;
+  }
+
+  .painel__abrir {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 24px 20px 28px;
+  }
+
+  /* Largura do painel já aberto, para o texto não requebrar enquanto ele cresce */
+  .painel__conteudo {
+    display: block;
+    width: calc((100cqw - 64px) * 480 / 1216);
+    height: 100%;
+  }
+
+  @media (hover: hover) {
+    .so-mouse {
+      display: inline;
+    }
+
+    .so-toque {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Só a abertura anima: na sanfona, o painel que fecha precisa sumir de uma vez para a rolagem compensar */
+  .painel[data-aberta] .painel__conteudo {
+    transition: grid-template-rows 0.35s ease-out, opacity 0.25s ease-out 0.12s;
+  }
+
+  @media (min-width: 1280px) {
+    .painel {
+      transition: flex-grow 0.35s ease-out;
+    }
+
+    .painel__foto {
+      transition: height 0.35s ease-out;
+    }
+
+    .painel__conteudo {
+      transition: opacity 0.2s ease-out;
+    }
+  }
 }
